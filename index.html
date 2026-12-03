@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dalya – Data Analyst Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dalya Akram | Data Science &amp; Machine Learning Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=DM+Mono:wght@300;400;500&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
 <style>
 
   :root {
@@ -1201,955 +1202,645 @@
     opacity: 1;
     transform: translateY(0);
   }
+
+  /* Portfolio disciplines & featured CV project */
+  .portfolio-discipline { padding: 2.4rem 0 1.5rem; margin: 2rem 0 3rem; border-top: 2px solid var(--ink); }
+  .portfolio-discipline:first-child { margin-top: 0; }
+  .discipline-index, .sign-diagram-label, .sign-diagram-note { font: 0.7rem 'DM Mono', monospace; letter-spacing: .18em; color: var(--rust); }
+  .portfolio-discipline h3 { font: 700 clamp(1.8rem,3vw,2.8rem) 'Playfair Display',serif; margin: .7rem 0; }
+  .portfolio-discipline p { color: var(--muted); }
+  .sign-visual { min-height: 520px; padding: clamp(2rem,4vw,3.5rem); background: linear-gradient(145deg,#201914,#3b2d25); color: var(--cream); flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 1.6rem; }
+  .sign-diagram-title { font: 700 clamp(2.2rem,4vw,3.4rem)/1.13 'Playfair Display',serif; }
+  .sign-diagram-title em { color: #df9a73; }
+  .sign-flow { display: flex; flex-direction: column; gap: .55rem; width: 100%; }
+  .sign-flow span:nth-child(odd) { padding: .75rem 1rem; border: 1px solid rgba(245,240,232,.24); font: .72rem 'DM Mono',monospace; letter-spacing: .06em; }
+  .sign-flow span:nth-child(even) { padding-left: 1rem; color: #df9a73; }
+  .certificate-unlinked { color: var(--muted); border-bottom-color: transparent; cursor: default; }
+  .certificates-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .certificate-card { padding: 28px; }
+  @media (max-width: 1050px) { .certificates-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media (max-width: 700px) { .certificates-grid { grid-template-columns: 1fr; } .sign-visual { min-height: 440px; } nav { flex-wrap: wrap; gap: .8rem; } .nav-links { flex-wrap: wrap; gap: .7rem 1rem; } }
+
+
+/* Portfolio v3: interactive project paths */
+.portfolio-intro {max-width: 660px; margin:-1.5rem 0 2.1rem; color:var(--muted);font-size:1.05rem}
+.project-switcher {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:4.25rem}
+.project-choice {appearance:none;text-align:left;background:rgba(255,255,255,.35);border:1px solid var(--sand);padding:2rem 2.2rem;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;color:var(--ink);transition:background .2s,border-color .2s,transform .2s;min-width:0}
+.project-choice:hover {transform:translateY(-3px);border-color:var(--rust)}
+.project-choice.is-active {background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.project-choice:focus-visible {outline:3px solid var(--rust);outline-offset:4px}
+.choice-top,.choice-count {font:500 .66rem 'DM Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--rust)}
+.project-choice strong {font:700 clamp(1.55rem,2.6vw,2.5rem)/1.18 'Playfair Display',serif;letter-spacing:-.02em}
+.choice-detail {font-size:.89rem;color:var(--muted);line-height:1.5}
+.project-choice.is-active .choice-detail {color:var(--sand)}
+.choice-count {margin-top:1.3rem;padding-top:1rem;border-top:1px solid currentColor;width:100%;display:flex;justify-content:space-between}
+.project-panel[hidden] {display:none!important}
+.panel-heading {margin:0 0 3rem;border-bottom:1px solid var(--sand);padding-bottom:1.6rem}
+.panel-heading .section-label {margin-bottom:.65rem}
+.panel-heading h3 {font:700 clamp(2rem,3.6vw,3.3rem)/1.2 'Playfair Display',serif;margin:0 0 .65rem}
+.panel-heading>p:last-child {color:var(--muted);font-size:1rem}
+.case-contribution {border-left:2px solid var(--rust);padding:.75rem 0 .75rem 1.25rem;color:var(--muted);font-size:.94rem;line-height:1.8;margin:0 0 1.8rem}
+.case-contribution span {display:block;color:var(--rust);letter-spacing:.14em;font:500 .67rem 'DM Mono',monospace;margin-bottom:.45rem}
+@media(max-width:700px){.project-switcher{grid-template-columns:1fr;gap:.8rem;margin-bottom:2.5rem}.project-choice{padding:1.45rem}.choice-count{margin-top:.45rem}.panel-heading{margin-bottom:2rem}nav .nav-links{gap:.75rem;flex-wrap:wrap;justify-content:flex-end}nav .nav-links a{font-size:.59rem}}
+@media(prefers-reduced-motion:reduce){.project-choice{transition:none}}
 </style>
 </head>
 <body>
-
 <!-- ── NAVIGATION ─────────────────────────────────── -->
 <nav>
-  <span class="nav-logo"><!-- EDIT: your initials or short name --> D.A.</span>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#projects">Experience</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+<span class="nav-logo"><!-- EDIT: your initials or short name --> D.A.</span>
+<ul class="nav-links">
+<li><a href="#about">About</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#certificates">Certificates</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#contact">Contact</a></li><li><a href="#certificates">Learning</a></li>
+</ul>
 </nav>
-
 <!-- ── HERO ───────────────────────────────────────── -->
 <section class="hero">
-  <div class="hero-left fade-in">
-    <p class="hero-eyebrow">DATA ANALYTICS · BUSINESS INTELLIGENCE · DATA STORYTELLING</p>
-    <h1>
-      Hello, I'm<br><em>Dalya Akram.</em>
-    </h1>
-    <p class="hero-bio">
-      I turn raw data into clear insights, interactive dashboards, and machine learning solutions using Python, SQL, Power BI, and modern data analysis techniques.
-    </p>
-    <div class="hero-cta">
-      <a href="#projects" class="btn btn-primary">View My Work</a>
-     
-      <a href="https://drive.google.com/file/d/1EY1GtCUHPVbogb1tgiMtTaW01X1pLpJf/view?usp=sharing"class="btn btn-outline" target="_blank" rel="noopener noreferrer">VIEW RESUME</a>
-      <a href="https://dalya.hashnode.dev/"class="btn btn-outline" target="_blank" rel="noopener noreferrer">My Blog</a>
-    </div>
-    </div>
-  </div>
-
-<div class="hero-process fade-in">
-
-  <div class="process-item">
-    <span class="process-number">01</span>
-    <div class="process-content">
-      <h3>I ANALYZE.</h3>
-      <p>Raw data into<br>structured insights</p>
-    </div>
-  </div>
-
-  <div class="process-item">
-    <span class="process-number">02</span>
-    <div class="process-content">
-      <h3>I VISUALIZE.</h3>
-      <p>Complex findings into<br>clear visual stories</p>
-    </div>
-  </div>
-
-  <div class="process-item">
-    <span class="process-number">03</span>
-    <div class="process-content">
-      <h3>I MODEL.</h3>
-      <p>Patterns into<br>predictive solutions</p>
-    </div>
-  </div>
-
+<div class="hero-left fade-in">
+<p class="hero-eyebrow">DATA SCIENCE · MACHINE LEARNING · A LITTLE CURIOSITY</p>
+<h1>
+      Hello, I'm<br/><em>Dalya Akram.</em>
+</h1>
+<p class="hero-bio">I like the questions that don’t have obvious answers. I explore data, build models, and keep asking what could work better.</p>
+<div class="hero-cta">
+<a class="btn btn-primary" href="#projects">View My Work</a>
+<a class="btn btn-outline" href="https://drive.google.com/file/d/1EY1GtCUHPVbogb1tgiMtTaW01X1pLpJf/view?usp=sharing" rel="noopener noreferrer" target="_blank">VIEW RESUME</a>
+<a class="btn btn-outline" href="https://dalya.hashnode.dev/" rel="noopener noreferrer" target="_blank">My Blog</a>
 </div>
-  </section>
-<hr class="divider">
-
+</div>
+<div class="hero-process fade-in">
+<div class="process-item">
+<span class="process-number">01</span>
+<div class="process-content">
+<h3>I QUESTION.</h3>
+<p>Start with the why</p>
+</div>
+</div>
+<div class="process-item">
+<span class="process-number">02</span>
+<div class="process-content">
+<h3>I EXPLORE.</h3>
+<p>Look for what matters</p>
+</div>
+</div>
+<div class="process-item">
+<span class="process-number">03</span>
+<div class="process-content">
+<h3>I BUILD.</h3>
+<p>Test ideas with data &amp; code</p>
+</div>
+</div>
+</div>
+</section>
+<hr class="divider"/>
 <!-- ── ABOUT ──────────────────────────────────────── -->
 <section id="about">
-  <p class="section-label">About Me</p>
-  <div class="about-grid">
-    <div class="about-text fade-in">
-      <h2>Curious by nature.<br>Analytical by practice.</h2>
-      <p>
-       
-I’m a Software Engineering student focused on Data Analytics, and I enjoy turning complex or messy data into clear, useful insights.
-What interests me most is the full analytical process: understanding the problem, preparing and validating the data, exploring patterns, and communicating the findings in a way that supports better decisions.      </p>
-      <p>
-        I’ve been developing these skills through real-world datasets, analytical projects, and competitions, using tools such as Python, SQL, Excel, and Power BI.
-Right now, I’m focused on gaining practical experience in Data Analytics and learning how strong data teams solve real business problems.
-    </div>
-    <div class="fade-in">
-      <div style="margin-bottom:2rem;">
-        <p class="section-label" style="margin-bottom:1rem;">Languages</p>
-        <div class="lang-chips">
-          <span class="lang-chip">🇸🇦 Arabic — Native</span>
-          <span class="lang-chip">🇷🇺 Russian — Professional</span>
-          <span class="lang-chip">🇬🇧 English — Professional</span>
-          <span class="lang-chip">🇺🇦 Ukrainian — Basic</span>
-        </div>
-      </div>
-      <div>
-        <p class="section-label" style="margin-bottom:1rem;">HOW I WORK</p>
-        <ul class="project-insights" style="margin-bottom:0;">
-          <li>Explore the problem</li>
-          <li>Understand the data</li>
-          <li>Find the pattern</li>
-          <li>Communicate the insight</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+<p class="section-label">A BIT ABOUT ME</p>
+<div class="about-grid">
+<div class="about-text fade-in">
+<h2>Curiosity first.<br/>Code second.</h2>
+<p>I'm a Software Engineering student finding my place in Data Science. I’m drawn to projects where data meets people, especially healthcare, language, and computer vision.</p>
+<p>I learn by building, getting things wrong, reading why, and trying again. Right now, that means working with PyTorch, exploring how models learn, and building Sign2Sentence as my graduation project.</p></div>
+<div class="fade-in">
+<div style="margin-bottom:2rem;">
+<p class="section-label" style="margin-bottom:1rem;">Languages</p>
+<div class="lang-chips">
+<span class="lang-chip">🇸🇦 Arabic — Native</span>
+<span class="lang-chip">🇷🇺 Russian — Professional</span>
+<span class="lang-chip">🇬🇧 English — Professional</span>
+<span class="lang-chip">🇺🇦 Ukrainian — Basic</span>
+</div>
+</div>
+<div>
+<p class="section-label" style="margin-bottom:1rem;">HOW I WORK</p>
+<ul class="project-insights" style="margin-bottom:0;"><li>Ask better questions</li><li>Understand the data</li><li>Build, test, improve</li><li>Make it useful</li></ul>
+</div>
+</div>
+</div>
 </section>
-
-<hr class="divider">
-
+<hr class="divider"/>
 <!-- ── PROJECTS ───────────────────────────────────── -->
 <section id="projects">
-
-  <p class="section-label">Selected Projects</p>
-
-  <h2>
-    From real-world data<br>
-    to meaningful outcomes.
-  </h2>
-
-  <div class="projects-area">
-
-
-    <!-- ═══════════════════════════════════════════════
-         01 — FEATURED CASE STUDY / DATATHON
-    ═══════════════════════════════════════════════ -->
-
-    <div class="project-category">
-      <span>01</span>
-      <p>Featured Case Study</p>
-    </div>
-
-    <article class="project-card featured-project fade-in">
-
-      <div class="project-info">
-
-        <div class="project-meta">
-          <span class="achievement-badge">3rd Place</span>
-          <span class="project-context">Women in Data Datathon 2026</span>
-        </div>
-
-        <p class="project-tag">
-          Team Project · Data Analysis · Data Storytelling
+<p class="section-label">EXPLORE MY WORK</p>
+<h2>One curiosity.<br/>Two ways to explore it.</h2>
+<div class="projects-area"><div class="portfolio-intro fade-in"><p>I work with data in two different ways. Choose what you'd like to see.</p></div>
+<div aria-label="Choose a project collection" class="project-switcher" role="tablist">
+<button aria-controls="panel-science" aria-selected="true" class="project-choice is-active" data-portfolio-tab="science" id="tab-science" role="tab" type="button">
+<span class="choice-top">01 / BUILD &amp; PREDICT</span><strong>Data Science &amp; AI</strong><span class="choice-detail">Machine learning, deep learning &amp; computer vision</span><span class="choice-count">02 projects <span aria-hidden="true">↗</span></span>
+</button>
+<button aria-controls="panel-analytics" aria-selected="false" class="project-choice" data-portfolio-tab="analytics" id="tab-analytics" role="tab" tabindex="-1" type="button">
+<span class="choice-top">02 / DISCOVER &amp; EXPLAIN</span><strong>Data Analytics</strong><span class="choice-detail">Exploration, SQL, dashboards &amp; storytelling</span><span class="choice-count">03 projects <span aria-hidden="true">↗</span></span>
+</button>
+</div><div aria-labelledby="tab-science" class="project-panel" data-collection="science" id="panel-science" role="tabpanel"><div class="panel-heading"><p class="section-label">SCIENCE / SELECTED WORK</p><h3>Building things that learn.</h3><p>Models, experiments and ideas I am still improving.</p></div><article class="project-card featured-project fade-in" id="sign2sentence">
+<div class="project-info">
+<p class="project-tag">Graduation Project · Computer Vision · Deep Learning</p>
+<h3 class="project-title">Sign2Sentence<br/>ASL to English Translation</h3>
+<p class="project-desc">An ongoing graduation project exploring how video-based American Sign Language recognition can become readable English sentences and spoken output. The prototype combines landmark extraction, temporal deep learning, sign segmentation, and sentence generation.</p>
+<div class="project-summary-grid">
+<div><span>VOCABULARY</span><strong>150 signs</strong></div>
+<div><span>MODEL</span><strong>Temporal neural network</strong></div>
+<div><span>EVALUATION</span><strong>84.0% test top-1*</strong></div>
+</div>
+<div class="project-tools">
+<span class="tool-tag">Python</span><span class="tool-tag">PyTorch</span><span class="tool-tag">MediaPipe</span><span class="tool-tag">Computer Vision</span><span class="tool-tag">Bi-GRU</span><span class="tool-tag">FastAPI</span>
+</div>
+<ul class="project-insights">
+<li>Processed 5,059 sign videos and extracted pose and hand landmarks for a 150-sign vocabulary.</li>
+<li>Trained a temporal classification model using convolutional layers and a bidirectional GRU.</li>
+<li>Built a prototype pipeline that segments signs, predicts labels, forms sentences, and prepares spoken output.</li>
+<li>Exploring live webcam integration and continuous-sign recognition; this remains a work in progress.</li>
+</ul>
+<p class="project-desc" style="font-size:.75rem;">*Top-1 accuracy on the project's held-out isolated-sign test set; not end-to-end continuous translation accuracy.</p>
+<div class="project-links">
+<a class="btn btn-primary" href="https://github.com/Daliakram29" rel="noopener noreferrer" target="_blank">Explore My GitHub</a>
+</div>
+</div>
+<div aria-label="Sign2Sentence pipeline illustration" class="project-visual sign-visual">
+<div class="sign-diagram-label">SIGN2SENTENCE / SYSTEM PIPELINE</div>
+<div class="sign-diagram-title">From gestures<br/><em>to language.</em></div>
+<div class="sign-flow"><span>01 · ASL VIDEO</span><span>↓</span><span>02 · BODY &amp; HAND LANDMARKS</span><span>↓</span><span>03 · TEMPORAL MODEL</span><span>↓</span><span>04 · ENGLISH TEXT + VOICE</span></div>
+<p class="sign-diagram-note">RESEARCH &amp; DEVELOPMENT · 2026</p>
+</div>
+</article><article class="project-card reverse fade-in">
+<div class="project-info">
+<p class="project-tag">
+          Healthcare Data Analytics · ML
         </p>
-
-        <h3 class="project-title">
-          Maternal & Child<br>
-          Nutrition Analysis
+<h3 class="project-title">
+          Diabetes Risk Factor Analysis<br/>
+          &amp; Machine Learning
         </h3>
-
-        <p class="project-desc">
-          We explored a simple but important question:
-      why do some countries achieve stronger maternal and child
-      nutrition outcomes despite facing economic and food-security
-      challenges?
+<p class="project-desc">
+          An independent healthcare data analysis project exploring diabetes-related health measurements, data-quality issues, and machine-learning classification. Three models were compared using cross-validation, with a focus on interpreting results and understanding prediction limitations.
         </p>
-
-        <div class="project-summary-grid">
-
-          <div>
-            <span>MY ROLE</span>
-            <strong>Data Preparation & Analysis</strong>
-          </div>
-
-          <div>
-            <span>TEAM</span>
-            <strong>4 Members</strong>
-          </div>
-
-          <div>
-            <span>OUTCOME</span>
-            <strong>3rd Place</strong>
-          </div>
-
-        </div>
-
-        <div class="project-tools">
-          <span class="tool-tag">Python</span>
-          <span class="tool-tag">Pandas</span>
-          <span class="tool-tag">BigQuery</span>
-          <span class="tool-tag">Data Cleaning</span>
-          <span class="tool-tag">HTML/CSS</span>
-          <span class="tool-tag">Video Editing</span>
-          <span class="tool-tag">Data Storytelling</span>
-        </div>
-
-
-        <div class="contribution-block">
-
-          <p class="mini-heading">01 · The Challenge</p>
-
-            <p class="project-desc">
-        The data came from multiple international sources covering
-        nutrition, food security, and affordability. Before we could
-        compare countries, we first had to turn those separate datasets
-        into something consistent and reliable enough to analyse.
-      </p>
- </div>
-        <div class="contribution-block">
-
-      <p class="mini-heading">02 · My Contribution</p>
-
-      <ul class="project-insights">
-
-        <li>
-          Cleaned and standardized multi-country datasets and prepared
-          them for reliable comparison.
-        </li>
-
-        <li>
-          Helped combine data from different sources into a consistent
-          analytical dataset.
-        </li>
-
-        <li>
-          Supported the cross-country analysis used to identify the
-          countries and patterns that became the focus of our final story.
-        </li>
-
-      </ul>
-
-    </div>
-          
-     
-
-       <div class="contribution-block">
-
-      <p class="mini-heading">03 · From Data to Story</p>
-
-      <p class="project-desc">
-        Instead of presenting the results as charts alone, we wanted
-        the audience to understand the human meaning behind the numbers.
-        That led to “Amina,” an AI-generated character used to connect
-        our findings to a human-centered narrative.
-      </p>
-
-      <ul class="project-insights">
-
-        <li>
-          Developed the narrative concept and storyline for Amina.
-        </li>
-
-        <li>
-          Built and updated the HTML/CSS website used to present
-          the team's findings.
-        </li>
-
-        <li>
-          Edited the final presentation video, combining analysis,
-          visuals, and storytelling.
-        </li>
-
-      </ul>
-
-    </div>
-<div class="contribution-block">
-
-      <p class="mini-heading">04 · The Outcome</p>
-
-      <p class="project-desc">
-        The final project combined data analysis, visual communication,
-        and storytelling into one presentation, and our team placed
-        3rd in the Women in Data Datathon 2026.
-      </p>
-
-    </div>
-
- 
-        <div class="project-links">
-
-          <a
-            href="https://github.com/Daliakram29/NutritionPeer---Women-in-Data-Datathon-2026.git"
-            class="btn btn-primary"
-            target="_blank" rel="noopener noreferrer"
-          >
+<div class="project-summary-grid">
+<div>
+<span>DATASET</span>
+<strong>768 Records</strong>
+</div>
+<div>
+<span>MODEL</span>
+<strong>3 ML Models Compared</strong>
+</div>
+<div>
+<span>RESULT</span>
+<strong>0.843 CV ROC-AUC</strong>
+</div>
+</div>
+<div class="project-tools">
+<span class="tool-tag">Python</span>
+<span class="tool-tag">Pandas</span>
+<span class="tool-tag">NumPy</span>
+<span class="tool-tag">Scikit-learn</span>
+<span class="tool-tag">Seaborn</span>
+</div>
+<ul class="project-insights">
+<li>
+    Investigated eight medical features through exploratory data analysis, identifying potentially missing measurements and relationships with diabetes outcomes.
+  </li>
+<li>
+    Developed leakage-aware preprocessing pipelines and compared Logistic Regression, SVM, and Random Forest using five-fold cross-validation.
+  </li>
+<li>
+    Evaluated classification performance through recall, F1-score, ROC-AUC, and confusion matrices, identifying glucose and BMI as key positive model coefficients.
+  </li>
+</ul>
+<div class="project-links">
+<a class="btn btn-primary" href="https://github.com/Daliakram29/Diabetes-Prediction.git" rel="noopener noreferrer" target="_blank">
             ↗ GitHub Repo
           </a>
+<a class="btn btn-outline" href="https://colab.research.google.com/drive/1-hSLAAbbpTzNzKIZ_m5jSHBYMQm4dMtv?usp=sharing" rel="noopener noreferrer" target="_blank">
+            View Notebook
+          </a>
+</div>
+</div>
+<div class="project-visual">
+<div class="diabetes-visual">
+<div class="diabetes-visual__top">
+<span class="diabetes-visual__label">
+              MACHINE LEARNING
+            </span>
+<span class="diabetes-visual__dataset">
+              768 RECORDS
+            </span>
+</div>
+<div class="diabetes-visual__center">
+<div class="accuracy-ring">
+<div class="accuracy-ring__inner">
+<span class="accuracy-ring__number">
+      0.843
+    </span>
+<span class="accuracy-ring__text">
+      CV ROC-AUC
+    </span>
+</div>
+</div>
+<div class="prediction-result">
+<span class="prediction-result__small">
+    MODEL
+  </span>
+<strong>
+    LOGISTIC<br/>
+    REGRESSION
+  </strong>
+</div>
+<div class="prediction-result">
+<span class="prediction-result__small">
+                MODEL
+              </span>
+<strong>
+                LINEAR<br/>
+                SVM
+              </strong>
+</div>
+</div>
+<div class="diabetes-visual__metrics">
+<div>
+<span>FEATURES</span>
+<strong>8 CLINICAL</strong>
+</div>
+<div>
+<span>RECORDS</span>
+<strong>768</strong>
+</div>
+<div>
+<span>SPLIT</span>
+<strong>80 / 20</strong>
+</div>
+</div>
+<div class="diabetes-visual__footer">
+            PYTHON · SCIKIT-LEARN · STANDARD SCALER
+          </div>
+</div>
+</div>
+</article></div><div aria-labelledby="tab-analytics" class="project-panel" data-collection="analytics" hidden="" id="panel-analytics" role="tabpanel"><div class="panel-heading"><p class="section-label">ANALYTICS / SELECTED WORK</p><h3>Finding the story in the data.</h3><p>Questions, patterns and decisions hidden in real-world datasets.</p></div><article class="project-card featured-project fade-in">
+<div class="project-info">
+<div class="project-meta">
+<span class="achievement-badge">3rd Place</span>
+<span class="project-context">Women in Data Datathon 2026</span>
+</div>
+<p class="project-tag">
+          Team Project · Data Analysis · Data Storytelling
+        </p>
+<h3 class="project-title">
+          Maternal &amp; Child<br/>
+          Nutrition Analysis
+        </h3>
+<p class="project-desc">Why do some countries achieve better maternal and child nutrition outcomes despite major challenges? Our team brought together international datasets to explore that question—and tell a human story with the results.</p>
 
-         <a
-    href="https://www.youtube.com/watch?v=XmLjIUAc5L0&amp;list=PLSvPZ2ClpsQuGBo2J8YSaQ_i5SiDpGrU5&amp;index=17"
-    class="btn btn-outline"
-    target="_blank" rel="noopener noreferrer"
-  >
+<div class="project-tools"><span class="tool-tag">Python</span><span class="tool-tag">Pandas</span><span class="tool-tag">BigQuery</span><span class="tool-tag">Data storytelling</span></div>
+
+
+
+
+<p class="case-contribution"><span>MY PART</span> Cleaned and combined cross-country data, helped uncover key patterns, built the presentation website, and shaped the “Amina” story and final video.</p><div class="project-links">
+<a class="btn btn-primary" href="https://github.com/Daliakram29/NutritionPeer---Women-in-Data-Datathon-2026.git" rel="noopener noreferrer" target="_blank">
+            ↗ GitHub Repo
+          </a>
+<a class="btn btn-outline" href="https://www.youtube.com/watch?v=XmLjIUAc5L0&amp;list=PLSvPZ2ClpsQuGBo2J8YSaQ_i5SiDpGrU5&amp;index=17" rel="noopener noreferrer" target="_blank">
             Watch Video
           </a>
-      <a
-    href="https://dalya.hashnode.dev/my-first-datathon"
-    class="btn btn-outline"
-    target="_blank" rel="noopener noreferrer"
-  >
+<a class="btn btn-outline" href="https://dalya.hashnode.dev/my-first-datathon" rel="noopener noreferrer" target="_blank">
             Read the article
           </a>
-        </div>
-
-      </div>
-
-
-      <div class="project-visual datathon-visual">
-
-        
-        <img
-          src="2.jpg"
-          alt="Women in Data Datathon presentation featuring the Amina story"
-        >
-
-        <div class="visual-caption">
-          <span>WOMEN IN DATA · 2026</span>
-          <span>3RD PLACE</span>
-        </div>
-
-      </div>
-
-    </article>
-
-
-
-    <!-- ═══════════════════════════════════════════════
-         02 — RETAIL ANALYTICS
-    ═══════════════════════════════════════════════ -->
-
-    <div class="project-category">
-      <span>02</span>
-      <p>Customer & Sales Analytics</p>
-    </div>
-
-    <article class="project-card reverse fade-in">
-
-      <div class="project-info">
-
-        <p class="project-tag">
+</div>
+</div>
+<div class="project-visual datathon-visual">
+<img alt="Women in Data Datathon presentation featuring the Amina story" src="2.jpg"/>
+<div class="visual-caption">
+<span>WOMEN IN DATA · 2026</span>
+<span>3RD PLACE</span>
+</div>
+</div>
+</article><article class="project-card reverse fade-in">
+<div class="project-info">
+<p class="project-tag">
           End-to-End Retail Analytics
         </p>
-
-        <h3 class="project-title">
-          Online Retail Customer<br>
-          & Sales Analytics
+<h3 class="project-title">
+          Online Retail Customer<br/>
+          &amp; Sales Analytics
         </h3>
-
-        <p class="project-desc">
+<p class="project-desc">
           I analyzed more than one million retail transactions to understand
       what was driving sales and who the most valuable customers were.
       Using RFM segmentation, I moved from transaction-level data to a
       clearer view of customer behavior and business performance.
         </p>
-
-         <div class="project-summary-grid">
-
-      <div>
-        <span>DATASET</span>
-        <strong>1M+ Transactions</strong>
-      </div>
-
-      <div>
-        <span>FOCUS</span>
-        <strong>Sales & Customers</strong>
-      </div>
-
-      <div>
-        <span>METHOD</span>
-        <strong>RFM Segmentation</strong>
-      </div>
-
-    </div>
-
-        <div class="project-tools">
-          <span class="tool-tag">Python</span>
-          <span class="tool-tag">Pandas</span>
-          <span class="tool-tag">SQL</span>
-          <span class="tool-tag">RFM Analysis</span>
-          <span class="tool-tag">Customer Analytics</span>
-          <span class="tool-tag">Data Visualization</span>
-        </div>
-
-       <ul class="project-insights">
-
-  <li>
+<div class="project-summary-grid">
+<div>
+<span>DATASET</span>
+<strong>1M+ Transactions</strong>
+</div>
+<div>
+<span>FOCUS</span>
+<strong>Sales &amp; Customers</strong>
+</div>
+<div>
+<span>METHOD</span>
+<strong>RFM Segmentation</strong>
+</div>
+</div>
+<div class="project-tools">
+<span class="tool-tag">Python</span>
+<span class="tool-tag">Pandas</span>
+<span class="tool-tag">SQL</span>
+<span class="tool-tag">RFM Analysis</span>
+<span class="tool-tag">Customer Analytics</span>
+<span class="tool-tag">Data Visualization</span>
+</div>
+<ul class="project-insights">
+<li>
     Cleaned and structured more than one million transaction records,
     separating purchases, cancellations, and returns.
   </li>
-
-  <li>
+<li>
     Analyzed revenue trends, product performance, order behavior,
     and customer activity.
   </li>
-
-  <li>
+<li>
     Applied RFM analysis to segment customers based on recency,
     frequency, and monetary value.
   </li>
-
-  <li>
+<li>
     Built a Power BI dashboard to communicate sales performance
     and customer segments clearly.
   </li>
-
 </ul>
-
-        <div class="project-links">
-
-         
-          <a
-            href="https://github.com/Daliakram29/Online-Retial-.git"
-            class="btn btn-primary"
-            target="_blank" rel="noopener noreferrer"
-          >
+<div class="project-links">
+<a class="btn btn-primary" href="https://github.com/Daliakram29/Online-Retial-.git" rel="noopener noreferrer" target="_blank">
             ↗ GitHub Repo
           </a>
-      <a
-    href="https://dalya.hashnode.dev/what-i-learned-from-analyzing-more-than-1m-online-retail-transactions"
-    class="btn btn-outline"
-    target="_blank" rel="noopener noreferrer"
-  >
+<a class="btn btn-outline" href="https://dalya.hashnode.dev/what-i-learned-from-analyzing-more-than-1m-online-retail-transactions" rel="noopener noreferrer" target="_blank">
             Read the article
           </a>
-        </div>
-
-      </div>
-
-
-
-
- <div class="project-visual retail-visual">
-  <img 
-    src="Online retail sales & customer analytics.jpg" 
-    alt="Online Retail Customer and Sales Analytics Dashboard"
-    class="project-image"
-  >
 </div>
-
 </div>
-
-    </article>
-
-
-
-    <!-- ═══════════════════════════════════════════════
-         03 — SQL / OLIST
-    ═══════════════════════════════════════════════ -->
-
-    <div class="project-category">
-      <span>03</span>
-      <p>SQL Business Analysis</p>
-    </div>
-
-    <article class="project-card fade-in">
-
-      <div class="project-info">
-
-        <p class="project-tag">
+<div class="project-visual retail-visual">
+<img alt="Online Retail Customer and Sales Analytics Dashboard" class="project-image" src="Online retail sales &amp; customer analytics.jpg"/>
+</div>
+</article><article class="project-card fade-in">
+<div class="project-info">
+<p class="project-tag">
           SQL Business Analysis
         </p>
-
-        <h3 class="project-title">
-          Olist Brazilian E-commerce<br>
+<h3 class="project-title">
+          Olist Brazilian E-commerce<br/>
           Data Analysis
         </h3>
-
-        <p class="project-desc">
+<p class="project-desc">
           Analysis of the Olist Brazilian E-commerce dataset using
           MySQL to answer business questions around revenue,
           customer orders, delivery performance, product categories,
           and regional activity.
         </p>
 <div class="project-summary-grid">
-
-  <div>
-    <span>DATASET</span>
-    <strong>99K+ Orders</strong>
-  </div>
-
-  <div>
-    <span>FOCUS</span>
-    <strong>Sales & Operations</strong>
-  </div>
-
-  <div>
-    <span>METHOD</span>
-    <strong>SQL Analysis</strong>
-  </div>
-
+<div>
+<span>DATASET</span>
+<strong>99K+ Orders</strong>
 </div>
-        <div class="project-tools">
-          <span class="tool-tag">MySQL</span>
-          <span class="tool-tag">Joins</span>
-          <span class="tool-tag">CTEs</span>
-          <span class="tool-tag">Window Functions</span>
-          <span class="tool-tag">Subqueries</span>
-          <span class="tool-tag">Aggregations</span>
-        </div>
-
-        <ul class="project-insights">
-
-  <li>
+<div>
+<span>FOCUS</span>
+<strong>Sales &amp; Operations</strong>
+</div>
+<div>
+<span>METHOD</span>
+<strong>SQL Analysis</strong>
+</div>
+</div>
+<div class="project-tools">
+<span class="tool-tag">MySQL</span>
+<span class="tool-tag">Joins</span>
+<span class="tool-tag">CTEs</span>
+<span class="tool-tag">Window Functions</span>
+<span class="tool-tag">Subqueries</span>
+<span class="tool-tag">Aggregations</span>
+</div>
+<ul class="project-insights">
+<li>
     Analyzed revenue and monthly order trends to identify peak
     periods and overall sales patterns.
   </li>
-
-  <li>
+<li>
     Evaluated delivery performance by measuring late deliveries
     and order status distribution.
   </li>
-
-  <li>
+<li>
     Ranked product categories, cities, and regions using joins,
     aggregations, and window functions.
   </li>
-
-  <li>
+<li>
     Identified above-average performing states and compared
     regional business performance.
   </li>
-
 </ul>
-
-        <div class="project-links">
-
-          <a
-            href="https://github.com/Daliakram29/-Olist-Brazilian-E-commerce-SQL-Analysis.git"
-            class="btn btn-primary"
-            target="_blank" rel="noopener noreferrer"
-          >
+<div class="project-links">
+<a class="btn btn-primary" href="https://github.com/Daliakram29/-Olist-Brazilian-E-commerce-SQL-Analysis.git" rel="noopener noreferrer" target="_blank">
             ↗ GitHub Repo
           </a>
-
-        </div>
-
-      </div>
-
-
-    <div class="project-visual olist-visual">
-
-  <div class="olist-heading">
-
-    <span>
-      OLIST<br>
+</div>
+</div>
+<div class="project-visual olist-visual">
+<div class="olist-heading">
+<span>
+      OLIST<br/>
       E-COMMERCE
     </span>
-
-    <small>
+<small>
       BRAZIL · SQL ANALYSIS
     </small>
-
-  </div>
-
-
-  <div class="olist-metrics">
-
-    <div>
-      <span>TOTAL REVENUE</span>
-      <strong>R$16M+</strong>
-    </div>
-
-    <div>
-      <span>ORDERS</span>
-      <strong>99K+</strong>
-    </div>
-
-    <div>
-      <span>LATE DELIVERY</span>
-      <strong>~8%</strong>
-    </div>
-
-  </div>
-
-
-  <div class="olist-footer">
+</div>
+<div class="olist-metrics">
+<div>
+<span>TOTAL REVENUE</span>
+<strong>R$16M+</strong>
+</div>
+<div>
+<span>ORDERS</span>
+<strong>99K+</strong>
+</div>
+<div>
+<span>LATE DELIVERY</span>
+<strong>~8%</strong>
+</div>
+</div>
+<div class="olist-footer">
     MYSQL · JOINS · CTEs · WINDOW FUNCTIONS · SUBQUERIES
   </div>
-
 </div>
-
-    </article>
-
-
-
-    <!-- ═══════════════════════════════════════════════
-         04 — MACHINE LEARNING
-    ═══════════════════════════════════════════════ -->
-
-    <div class="project-category">
-      <span>04</span>
-      <p>Exploring Machine Learning</p>
-    </div>
-
-    <article class="project-card reverse fade-in">
-
-      <div class="project-info">
-
-        <p class="project-tag">
-          Healthcare Data Analytics · ML
-        </p>
-
-        <h3 class="project-title">
-          Diabetes Risk Factor Analysis<br>
-          & Machine Learning
-        </h3>
-
-        <p class="project-desc">
-          An independent healthcare data analysis project exploring diabetes-related health measurements, data-quality issues, and machine-learning classification. Three models were compared using cross-validation, with a focus on interpreting results and understanding prediction limitations.
-        </p>
-
-        <div class="project-summary-grid">
-
-  <div>
-    <span>DATASET</span>
-    <strong>768 Records</strong>
-  </div>
-
-  <div>
-    <span>MODEL</span>
-    <strong>3 ML Models Compared</strong>
-  </div>
-
-  <div>
-    <span>RESULT</span>
-    <strong>0.843 CV ROC-AUC</strong>
-  </div>
-
-</div>
-
-        <div class="project-tools">
-          <span class="tool-tag">Python</span>
-          <span class="tool-tag">Pandas</span>
-          <span class="tool-tag">NumPy</span>
-          <span class="tool-tag">Scikit-learn</span>
-          <span class="tool-tag">Seaborn</span>
-        </div>
-
-        <ul class="project-insights">
-
-  <li>
-    Investigated eight medical features through exploratory data analysis, identifying potentially missing measurements and relationships with diabetes outcomes.
-  </li>
-
-  <li>
-    Developed leakage-aware preprocessing pipelines and compared Logistic Regression, SVM, and Random Forest using five-fold cross-validation.
-  </li>
-
-  <li>
-    Evaluated classification performance through recall, F1-score, ROC-AUC, and confusion matrices, identifying glucose and BMI as key positive model coefficients.
-  </li>
-
-</ul>
-
-        <div class="project-links">
-
-          <a
-            href="https://github.com/Daliakram29/Diabetes-Prediction.git"
-            class="btn btn-primary"
-            target="_blank" rel="noopener noreferrer"
-          >
-            ↗ GitHub Repo
-          </a>
-
-          <a
-            href="https://colab.research.google.com/drive/1-hSLAAbbpTzNzKIZ_m5jSHBYMQm4dMtv?usp=sharing"
-            class="btn btn-outline"
-            target="_blank" rel="noopener noreferrer"
-          >
-            View Notebook
-          </a>
-
-        </div>
-
-      </div>
-
-
-      <div class="project-visual">
-
-        <div class="diabetes-visual">
-
-          <div class="diabetes-visual__top">
-            <span class="diabetes-visual__label">
-              MACHINE LEARNING
-            </span>
-
-            <span class="diabetes-visual__dataset">
-              768 RECORDS
-            </span>
-          </div>
-
-
-          <div class="diabetes-visual__center">
-
-     <div class="accuracy-ring">
-  <div class="accuracy-ring__inner">
-
-    <span class="accuracy-ring__number">
-      0.843
-    </span>
-
-    <span class="accuracy-ring__text">
-      CV ROC-AUC
-    </span>
-
-  </div>
-</div>
-
-<div class="prediction-result">
-  <span class="prediction-result__small">
-    MODEL
-  </span>
-
-  <strong>
-    LOGISTIC<br>
-    REGRESSION
-  </strong>
-</div>
-
-
-            <div class="prediction-result">
-
-              <span class="prediction-result__small">
-                MODEL
-              </span>
-
-              <strong>
-                LINEAR<br>
-                SVM
-              </strong>
-
-            </div>
-
-          </div>
-
-
-          <div class="diabetes-visual__metrics">
-
-            <div>
-              <span>FEATURES</span>
-              <strong>8 CLINICAL</strong>
-            </div>
-
-            <div>
-              <span>RECORDS</span>
-              <strong>768</strong>
-            </div>
-
-            <div>
-              <span>SPLIT</span>
-              <strong>80 / 20</strong>
-            </div>
-
-          </div>
-
-
-          <div class="diabetes-visual__footer">
-            PYTHON · SCIKIT-LEARN · STANDARD SCALER
-          </div>
-
-        </div>
-
-      </div>
-
-    </article>
-
-
-    <!--
-      05 — SIGN LANGUAGE RECOGNITION
-
-    -->
-
-
-  </div>
-
+</article></div></div>
 </section>
-
-<hr class="divider">
+<hr class="divider"/>
 <!-- ── certifications ─────────────────────────────────────── -->
-<section id="certificates" class="certificates-section">
-  <div class="section-container">
-    <p class="section-label">CERTIFICATIONS</p>
-
-    <div class="section-heading-row">
-      <h2>Courses that strengthened<br />my machine learning foundation.</h2>
-    </div>
-
-    <div class="certificates-grid">
-      <article class="certificate-card">
-        <div class="certificate-number">01</div>
-
-        <div class="certificate-content">
-          <p class="certificate-provider">
+<section class="certificates-section" id="certificates">
+<div class="section-container">
+<p class="section-label">CERTIFICATIONS</p>
+<div class="section-heading-row">
+<h2>Learning by building.<br>Machine learning to deep learning.</br></h2>
+</div>
+<div class="certificates-grid">
+<article class="certificate-card">
+<div class="certificate-number">01</div>
+<div class="certificate-content">
+<p class="certificate-provider">
             DEEPLEARNING.AI · STANFORD ONLINE · COURSERA
           </p>
-
-          <h3>Supervised Machine Learning</h3>
-
-          <p class="certificate-subtitle">
+<h3>Supervised Machine Learning</h3>
+<p class="certificate-subtitle">
             Regression and Classification
           </p>
-
-          <p class="certificate-description">
+<p class="certificate-description">
             Covered linear regression, logistic regression, regularization,
             model training, and supervised learning foundations.
           </p>
-
-          <div class="certificate-tags">
-            <span>Regression</span>
-            <span>Classification</span>
-            <span>Python</span>
-            <span>Machine Learning</span>
-          </div>
-
-          <a
-            href="https://coursera.org/share/9b86260aa422a9d36b77822535717c5b"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="certificate-link"
-          >
+<div class="certificate-tags">
+<span>Regression</span>
+<span>Classification</span>
+<span>Python</span>
+<span>Machine Learning</span>
+</div>
+<a class="certificate-link" href="https://coursera.org/share/9b86260aa422a9d36b77822535717c5b" rel="noopener noreferrer" target="_blank">
             VIEW CERTIFICATE ↗
           </a>
-        </div>
-      </article>
-
-      <article class="certificate-card">
-        <div class="certificate-number">02</div>
-
-        <div class="certificate-content">
-          <p class="certificate-provider">
+</div>
+</article>
+<article class="certificate-card">
+<div class="certificate-number">02</div>
+<div class="certificate-content">
+<p class="certificate-provider">
             DEEPLEARNING.AI · STANFORD ONLINE · COURSERA
           </p>
-
-          <h3>Advanced Learning Algorithms</h3>
-
-          <p class="certificate-subtitle">
+<h3>Advanced Learning Algorithms</h3>
+<p class="certificate-subtitle">
             Neural Networks and Model Development
           </p>
-
-          <p class="certificate-description">
+<p class="certificate-description">
             Studied neural networks, multiclass classification, model
             evaluation, bias and variance, decision trees, and practical
             machine learning development.
           </p>
-
-          <div class="certificate-tags">
-            <span>Neural Networks</span>
-            <span>Decision Trees</span>
-            <span>Scikit-learn</span>
-            <span>TensorFlow</span>
-          </div>
-
-          <a
-            href="https://coursera.org/share/a8b661e6af083a9c0410ec93615c72eb"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="certificate-link"
-          >
+<div class="certificate-tags">
+<span>Neural Networks</span>
+<span>Decision Trees</span>
+<span>Scikit-learn</span>
+<span>TensorFlow</span>
+</div>
+<a class="certificate-link" href="https://coursera.org/share/a8b661e6af083a9c0410ec93615c72eb" rel="noopener noreferrer" target="_blank">
             VIEW CERTIFICATE ↗
           </a>
-        </div>
-      </article>
-    </div>
-  </div>
+</div>
+</article>
+<article class="certificate-card">
+<div class="certificate-number">03</div>
+<div class="certificate-content">
+<p class="certificate-provider">PYTORCH FOR DEEP LEARNING · COURSE 1</p>
+<h3>PyTorch for Deep Learning</h3>
+<p class="certificate-subtitle">First Course · Deep Learning Foundations</p>
+<p class="certificate-description">Hands-on study of PyTorch tensors, building neural networks with nn.Module, forward passes, training loops, optimizers, loss functions, and model evaluation.</p>
+<div class="certificate-tags"><span>PyTorch</span><span>Neural Networks</span><span>Training Loops</span><span>Deep Learning</span></div>
+<span class="certificate-link certificate-unlinked">Course 1 · Certificate link to be added</span>
+</div>
+</article>
+</div>
+</div>
 </section>
 <!-- ── SKILLS ─────────────────────────────────────── -->
 <section id="skills">
-  <p class="section-label">Skills & Tools</p>
-  <h2>What I work with.</h2>
-
-  <div class="skills-columns fade-in">
-
-    <div class="skill-group">
-      <p class="skill-group-title">Programming</p>
-      <div class="skill-item">
+<p class="section-label">Skills &amp; Tools</p>
+<h2>What I work with.</h2>
+<div class="skills-columns fade-in">
+<div class="skill-group">
+<p class="skill-group-title">Programming</p>
+<div class="skill-item">
         Python <span class="skill-level"></span>
-      </div>
-      <div class="skill-item">
+</div>
+<div class="skill-item">
         SQL  <span class="skill-level"></span>
-      </div>
-    </div>
-
-    <div class="skill-group">
-      <p class="skill-group-title">Visualization & BI </p>
-      <div class="skill-item">
+</div>
+</div>
+<div class="skill-group">
+<p class="skill-group-title">Visualization &amp; BI </p>
+<div class="skill-item">
         Matplotlib <span class="skill-level"></span>
-      </div>
-      <div class="skill-item">
+</div>
+<div class="skill-item">
         Seaborn <span class="skill-level">I</span>
-      </div>
-      <div class="skill-item">
+</div>
+<div class="skill-item">
         Power BI <span class="skill-level"></span>
-      </div>
-      <div class="skill-item">
+</div>
+<div class="skill-item">
         Excel <span class="skill-level"></span>
-      </div>
-      
-    </div>
-
-    <div class="skill-group">
-      <p class="skill-group-title">Data Analysis</p>
-      <div class="skill-item">
+</div>
+</div>
+<div class="skill-group">
+<p class="skill-group-title">Data Analysis</p>
+<div class="skill-item">
         Pandas <span class="skill-level"></span>
-      </div>
-      <div class="skill-item">
+</div>
+<div class="skill-item">
         NumPy <span class="skill-level"></span>
-      </div>
-      <div class="skill-item">
+</div>
+<div class="skill-item">
         Data Cleaning <span class="skill-level"></span>
-      </div>
-      <div class="skill-item">
+</div>
+<div class="skill-item">
         Exploratory Data Analysis <span class="skill-level"></span>
-      </div>
-    </div>
-
-    <div class="skill-group">
-      <p class="skill-group-title">Machine Learning</p>
-      <div class="skill-item">Scikit-learn</div>
-      <div class="skill-item">Classification</div>
-      <div class="skill-item">Regression</div>
-      <div class="skill-item">Train-Test Split</div>
-    </div>
-
-    <div class="skill-group">
-      <p class="skill-group-title">Platforms & Tools</p>
-      <div class="skill-item">GitHub <span class="skill-level">Version Control</span></div>
-      <div class="skill-item">Kaggle <span class="skill-level">Datasets</span></div>
-      <div class="skill-item">Jupyter / Google Colab <span class="skill-level">Notebooks</span></div>
-    </div>
-
-  </div>
+</div>
+</div>
+<div class="skill-group">
+<p class="skill-group-title">Machine Learning</p>
+<div class="skill-item">Scikit-learn</div>
+<div class="skill-item">Classification</div>
+<div class="skill-item">Regression</div>
+<div class="skill-item">Model Evaluation &amp; Cross-Validation</div>
+</div>
+<div class="skill-group">
+<p class="skill-group-title">Deep Learning &amp; Computer Vision</p>
+<div class="skill-item">PyTorch</div>
+<div class="skill-item">Neural Networks &amp; CNNs</div>
+<div class="skill-item">OpenCV &amp; MediaPipe</div>
+<div class="skill-item">Sequence Modeling</div>
+</div>
+<div class="skill-group">
+<p class="skill-group-title">Platforms &amp; Tools</p>
+<div class="skill-item">GitHub <span class="skill-level">Version Control</span></div>
+<div class="skill-item">Kaggle <span class="skill-level">Datasets</span></div>
+<div class="skill-item">Jupyter / Google Colab <span class="skill-level">Notebooks</span></div>
+</div>
+</div>
 </section>
-
 <!-- ── CONTACT ────────────────────────────────────── -->
 <section class="contact-section" id="contact">
-  <p class="section-label" style="color:rgba(245,240,232,0.4); justify-content:center; margin-bottom:1.5rem;">
+<p class="section-label" style="color:rgba(245,240,232,0.4); justify-content:center; margin-bottom:1.5rem;">
     Let's Connect
   </p>
-  <h2>Open to opportunities.<br>Let's talk data.</h2>
-  <p class="contact-desc">
+<h2>Open to opportunities.<br/>Let's talk data.</h2>
+<p class="contact-desc">
     
-    I'm currently seeking internship and entry-level opportunities in data analysis, business intelligence, and machine learning.
+    I’m seeking internships, research collaborations, and entry-level opportunities in data science, machine learning, and computer vision, while remaining open to data analytics roles.
   </p>
-
-  <div class="contact-links">
-    
-    <a href="mailto:daliaakram119@gmail.com" class="btn btn-primary">
+<div class="contact-links">
+<a class="btn btn-primary" href="mailto:daliaakram119@gmail.com">
       ✉ Email Me
     </a>
-    <a href="https://github.com/Daliakram29" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+<a class="btn btn-outline" href="https://github.com/Daliakram29" rel="noopener noreferrer" target="_blank">
       GitHub
     </a>
-    <a href="https://www.linkedin.com/in/dalya-akram-819660263/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+<a class="btn btn-outline" href="https://www.linkedin.com/in/dalya-akram-819660263/" rel="noopener noreferrer" target="_blank">
       LinkedIn
     </a>
-    <a href="https://dalya.hashnode.dev/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+<a class="btn btn-outline" href="https://dalya.hashnode.dev/" rel="noopener noreferrer" target="_blank">
       Blog
     </a>
-  </div>
-
-  <p class="footer-note">
+</div>
+<p class="footer-note">
     © 2026 Dalya Akram · Built with curiosity
   </p>
 </section>
-
 <script>
   // Scroll-triggered fade-in
   const observer = new IntersectionObserver(
@@ -2170,6 +1861,29 @@ Right now, I’m focused on gaining practical experience in Data Analytics and l
   });
 </script>
 <!-- Cloudflare Web Analytics -->
-  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fa111e0ed3574bbbbfa1ee73a8900851"}'></script><!-- End Cloudflare Web Analytics -->
-</body>
+<script data-cf-beacon='{"token": "fa111e0ed3574bbbbfa1ee73a8900851"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script><!-- End Cloudflare Web Analytics -->
+<script>
+// Two project paths: button, keyboard, and URL deep links.
+(function(){
+  const tabs=Array.from(document.querySelectorAll('[data-portfolio-tab]'));
+  const panels={science:document.getElementById('panel-science'),analytics:document.getElementById('panel-analytics')};
+  function selectPath(name,focus){
+    if(!panels[name])return;
+    tabs.forEach(tab=>{const active=tab.dataset.portfolioTab===name;tab.classList.toggle('is-active',active);tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1; if(active&&focus)tab.focus();});
+    Object.entries(panels).forEach(([key,panel])=>{panel.hidden=key!==name;});
+    // Existing reveal animation must also work for previously hidden cards.
+    panels[name].querySelectorAll('.fade-in').forEach(el=>el.classList.add('visible'));
+  }
+  tabs.forEach((tab,index)=>{
+    tab.addEventListener('click',()=>selectPath(tab.dataset.portfolioTab,false));
+    tab.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(index+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;selectPath(tabs[next].dataset.portfolioTab,true);});
+  });
+  function handleHash(){
+    const hash=location.hash;
+    if(hash==='#analytics-projects'||hash==='#panel-analytics')selectPath('analytics',false);
+    else if(hash==='#sign2sentence'||hash==='#data-science-projects'||hash==='#panel-science')selectPath('science',false);
+  }
+  window.addEventListener('hashchange',handleHash);handleHash();
+})();
+</script></body>
 </html>
